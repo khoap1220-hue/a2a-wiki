@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a2a-wiki"
+version = "1.0.0"
+description = "Zero-dependency Offline BM25 A2A v1.0.1, AgentCard JWS, Anthropic .mcpb v0.3 & x402/AP2 Engineering Wiki MCP Server."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Khoa Phan" },
+]
+keywords = [
+    "a2a",
+    "a2a-protocol",
+    "a2a-wiki",
+    "agent2agent",
+    "agent-card",
+    "ap2",
+    "bm25",
+    "documentation",
+    "ed25519",
+    "llm-context",
+    "mcp",
+    "mcp-server",
+    "mcpb",
+    "rfc8785",
+    "x402",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Documentation",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+a2a-wiki = "a2a_wiki.cli:main"
+a2a-wiki-server = "a2a_wiki.mcp_server:main"
+
+[project.urls]
+Homepage = "https://khoaphan.dev/a2a-wiki/"
+Documentation = "https://khoaphan.dev/a2a-wiki/"
+Repository = "https://github.com/khoap1220-hue/a2a-wiki"
+Issues = "https://github.com/khoap1220-hue/a2a-wiki/issues"
+Benchmark = "https://khoaphan.dev/a2a-iq/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+a2a_wiki = ["data/wiki/*.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]

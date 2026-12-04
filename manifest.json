@@ -1,0 +1,110 @@
+{
+  "manifest_version": "0.3",
+  "name": "a2a-wiki",
+  "display_name": "A2A v1.0.1 & MCPB Engineering Wiki (Context7 for A2A)",
+  "version": "1.0.0",
+  "description": "Offline BM25 A2A v1.0.1, agent-card JWS, MCPB v0.3 & x402/AP2 documentation wiki for LLMs.",
+  "long_description": "Eliminate post-cutoff LLM hallucinations on Linux Foundation / Google A2A v1.0.1 ProtoJSON, Anthropic .mcpb v0.3 Desktop Bundles, RFC 8785 JCS + Ed25519 AgentCard signatures, S4-REJECT-005 strict conformance, x402 HTTP 402 integer minor-unit micropayments, and AP2 Verifiable Mandates. Ships 24 structured RAW -> SPEC -> TECH engineering articles, sub-millisecond offline BM25 search, a deterministic hallucination linter, and 5 zero-dependency Python/TypeScript code recipes with <20ms cold boot.",
+  "author": {
+    "name": "Khoa Phan",
+    "email": "khoa@khoaphan.dev",
+    "url": "https://khoaphan.dev/services/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khoap1220-hue/a2a-wiki"
+  },
+  "homepage": "https://khoaphan.dev/a2a-wiki/",
+  "documentation": "https://khoaphan.dev/a2a-wiki/",
+  "support": "https://github.com/khoap1220-hue/a2a-wiki/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "a2a",
+    "a2a-protocol",
+    "a2a-wiki",
+    "agent2agent",
+    "agent-card",
+    "mcp",
+    "mcpb",
+    "x402",
+    "ap2",
+    "ed25519",
+    "rfc8785",
+    "documentation"
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "tools": [
+    {
+      "name": "wiki_search",
+      "description": "Sub-millisecond offline BM25 full-text & tag search across 24 bundled A2A v1.0.1, .mcpb v0.3, RFC 8785 JCS, x402, AP2, and CVE security reference articles."
+    },
+    {
+      "name": "wiki_get_article",
+      "description": "Retrieve the complete Markdown specification, wire-format JSON schema, and copy-paste Python/TypeScript reference code for any doc_id or topic slug."
+    },
+    {
+      "name": "wiki_compare_protocols",
+      "description": "Structured side-by-side matrix comparing A2A v1.0.1 vs MCP 2026, A2A v0.3 vs A2A v1.0.1, x402 vs AP2 vs Stripe Webhooks, or .mcpb v0.2 vs .mcpb v0.3."
+    },
+    {
+      "name": "wiki_check_hallucination",
+      "description": "Lint an LLM-generated A2A JSON payload, AgentCard, .mcpb manifest, or code snippet for common post-cutoff v0.3, S4-REJECT-005, ${__dirname}, and x402 float hallucinations."
+    },
+    {
+      "name": "wiki_get_code_recipe",
+      "description": "Return production-tested zero-dep code recipes (python-ed25519-agent-card-signer, ts-esbuild-offline-mcpb, sqlite-wal-idempotent-webhook, x402-minor-unit-guard, a2a-to-mcp-skill-bridge)."
+    },
+    {
+      "name": "wiki_validate_frontmatter_graph",
+      "description": "Run deterministic RAW -> SPEC -> TECH YAML frontmatter & source_ids link-integrity verification across any Markdown wiki/ directory."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "ground-llm-on-a2a-v1",
+      "description": "Ground coding agent on strict A2A v1.0.1 ProtoJSON, Ed25519 JCS, and S4-REJECT-005 before writing code.",
+      "arguments": [
+        "feature_goal"
+      ],
+      "text": "Query a2a-wiki for `${arguments.feature_goal}`, read normative v1.0.1 specs via `wiki_get_article`, and verify generated payloads with `wiki_check_hallucination`."
+    },
+    {
+      "name": "check-code-for-a2a-v03-hallucinations",
+      "description": "Audit generated A2A JSON-RPC, AgentCard, .mcpb manifest, or x402 payment code for post-cutoff hallucinations.",
+      "arguments": [
+        "code_or_json"
+      ],
+      "text": "Run `wiki_check_hallucination` on `${arguments.code_or_json}` and rewrite every flagged v0.3, S4-REJECT-005, .mcpb, or x402 float issue using cited specs."
+    },
+    {
+      "name": "compare-a2a-vs-mcp-architecture",
+      "description": "Decide cleanly between MCP 2026 tools (.mcpb), A2A v1.0.1 remote skills, x402 micropayments, and AP2 mandates.",
+      "arguments": [
+        "system_context"
+      ],
+      "text": "Compare protocol trade-offs for `${arguments.system_context}` using `wiki_compare_protocols` (`a2a-v1.0.1-vs-mcp-2026` and `x402-vs-ap2-vs-stripe-webhooks`)."
+    }
+  ],
+  "server": {
+    "type": "python",
+    "entry_point": "a2a_wiki_launcher.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "-B",
+        "${__dirname}/a2a_wiki_launcher.py"
+      ]
+    }
+  }
+}
