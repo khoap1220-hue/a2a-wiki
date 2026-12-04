@@ -32,12 +32,15 @@ Base LLMs suffer from severe **post-training-cutoff hallucinations** when genera
 ## Quick Install (Claude Desktop, Cursor, Windsurf & VS Code)
 
 ### Option 1 — One-Click `.mcpb` Desktop Extension (Claude Desktop)
-Download **[`a2a-wiki.mcpb`](https://github.com/khoap1220-hue/a2a-wiki/releases/download/v1.0.0/a2a-wiki.mcpb)** from the latest GitHub Release and drag it into **Claude Desktop -> Settings -> Extensions**. Zero `pip install` or environment variables required.
+Download **[`a2a-wiki.mcpb`](https://github.com/khoap1220-hue/a2a-wiki/releases/latest/download/a2a-wiki.mcpb)** from the latest GitHub Release and drag it into **Claude Desktop -> Settings -> Extensions**. Zero `pip install` or environment variables required.
 
-### Option 2 — `pip` / `uvx` / Claude Code CLI
+### Option 2 — Zero-Install `uvx` Prebuilt Wheel (`<0.6s` Cold Boot, `0` Dependencies)
 ```bash
-pip install git+https://github.com/khoap1220-hue/a2a-wiki.git
-claude mcp add a2a-wiki -- a2a-wiki-server
+# Run CLI selftest or BM25 search directly with zero install
+uvx --from https://github.com/khoap1220-hue/a2a-wiki/releases/latest/download/a2a_wiki-1.0.0-py3-none-any.whl a2a-wiki selftest
+
+# Register stdio MCP server in Claude Code CLI
+claude mcp add a2a-wiki -- uvx --from https://github.com/khoap1220-hue/a2a-wiki/releases/latest/download/a2a_wiki-1.0.0-py3-none-any.whl a2a-wiki-server
 ```
 
 ### Option 3 — Cursor / Windsurf / VS Code `mcp.json`
