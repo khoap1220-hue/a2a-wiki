@@ -6,6 +6,9 @@
 [![MCPB Bundle](https://img.shields.io/badge/Anthropic_.mcpb-v0.3_Offline-2e7d32)](https://github.com/khoap1220-hue/a2a-wiki/releases/latest)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0_(Python_Stdlib)-00897b)](#quick-install-claude-desktop-cursor-windsurf--vs-code)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![MCP Guard: Verified](https://img.shields.io/badge/MCP_Guard-Verified-00c853?logo=shield&logoColor=white)](https://github.com/khoap1220-hue/mcp-tool-guard)
+
+> 🛡️ **Security Audited by [mcp-tool-guard](https://github.com/khoap1220-hue/mcp-tool-guard)** — scan your own Claude Code / Cursor / MCP configs offline in 1 second.
 
 > **"The Context7 for A2A `v1.0.1`, Anthropic `.mcpb` `v0.3`, RFC 8785 JCS, `x402` & `AP2`."**  
 > Canonical Web Edition: **[https://khoaphan.dev/a2a-wiki/](https://khoaphan.dev/a2a-wiki/)** · Live Agent IQ Benchmark: **[https://khoaphan.dev/a2a-iq/](https://khoaphan.dev/a2a-iq/)**
